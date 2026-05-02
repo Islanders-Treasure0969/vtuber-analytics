@@ -1,0 +1,35 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.uv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- IDE ---
+.idea/
+.vscode/
+
+# --- OS ---
+.DS_Store
+
+# --- Secrets / per-user config ---
+.env
+.env.local
+
+# --- Raw data: KEEP LOCAL ONLY -----------------------------------------
+# Holodex API responses, ingested datasets, cached payloads. The repo is
+# allowed to ship: ontology/, derived schema (output/dbt|semantic_layer|
+# llm_context), and pipeline code. It is NOT allowed to ship raw data.
+output/validation/
+output/raw/
+data/
+**/*.parquet
+**/*.csv
+**/*.duckdb
+**/*.db
+**/*.sqlite

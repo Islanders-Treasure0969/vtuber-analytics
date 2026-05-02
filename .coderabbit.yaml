@@ -1,0 +1,50 @@
+# CodeRabbit AI configuration
+# Docs: https://docs.coderabbit.ai/guides/configure-coderabbit
+language: ja
+early_access: false
+
+reviews:
+  profile: chill                # less noisy than `assertive`
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: false
+  poem: false                   # disable haiku - reduces noise
+
+  auto_review:
+    enabled: true
+    drafts: false               # skip draft PRs
+
+  path_filters:
+    - "!.venv/**"
+    - "!**/__pycache__/**"
+    - "!**/.pytest_cache/**"
+    - "!output/validation/**"   # raw-data outputs are gitignored anyway
+
+  path_instructions:
+    - path: "ontology/**/*.jsonld"
+      instructions: |
+        SKOS / OWL JSON-LD files. These are the SSoT for the VTuber
+        domain ontology consumed by metamesh. Direct hand-edits should be
+        rare — normally these come from `mcp__metamesh__add_concept` /
+        `add_relationship` tools. If a hand-edit appears, verify rdflib can
+        round-trip the file and that all skos:related / rdfs:domain /
+        rdfs:range references resolve to existing concepts.
+    - path: "scripts/**"
+      instructions: |
+        Python scripts. Verify:
+        - Standard library only or the dependency is justified.
+        - Secrets are read from env or .env / 1Password references, never
+          hardcoded.
+        - HTTP clients send a descriptive User-Agent (Cloudflare blocks
+          default Python-urllib/*).
+        - Raw API output is written under a gitignored path
+          (output/validation/, data/, etc.).
+    - path: "output/**"
+      instructions: |
+        Derived artifacts (dbt schema / MetricFlow / LLM context). These
+        are regenerable from `ontology/` via metamesh. Should not contain
+        actual API response data.
+
+chat:
+  auto_reply: true
